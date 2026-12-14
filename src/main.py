@@ -1,7 +1,7 @@
 import argparse
 from pathlib import Path
 
-from assembler import parse_program
+from assembler import parse_program, encode_program
 
 
 def main():
@@ -19,14 +19,17 @@ def main():
     try:
         source_text = Path(args.source).read_text(encoding="utf-8")
         commands = parse_program(source_text)
+        machine_code = encode_program(commands)
+        Path(args.output).write_bytes(machine_code)
     except (OSError, ValueError) as error:
         parser.error(str(error))
 
+    print(f"Размер бинарного файла: {len(machine_code)} байт")
+
     if args.test:
         for command in commands:
-            print(f"A={command['A']}, B={command['B']}")
-    else:
-        print(f"Разобрано команд: {len(commands)}")
+            data = encode_program([command])
+            print(", ".join(f"0x{byte:02X}" for byte in data))
 
 
 if __name__ == "__main__":

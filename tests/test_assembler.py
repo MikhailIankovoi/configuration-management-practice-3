@@ -1,6 +1,6 @@
 import pytest
 
-from src.assembler import parse_program
+from src.assembler import parse_program, encode_program
 
 
 def test_spec_commands():
@@ -40,3 +40,23 @@ def test_invalid_operand():
 def test_out_of_range():
     with pytest.raises(ValueError):
         parse_program("LOAD 131072")
+
+
+def test_encode_load():
+    commands = parse_program("LOAD 319")
+    assert encode_program(commands) == bytes.fromhex("C0 3F 01 00")
+
+
+def test_encode_read():
+    commands = parse_program("READ 351")
+    assert encode_program(commands) == bytes.fromhex("1E 5F 01 00")
+
+
+def test_encode_store():
+    commands = parse_program("STORE 194")
+    assert encode_program(commands) == bytes.fromhex("40 C2 00 00")
+
+
+def test_encode_lt():
+    commands = parse_program("LT 974")
+    assert encode_program(commands) == bytes.fromhex("6D CE 03 00")

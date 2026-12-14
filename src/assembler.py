@@ -42,3 +42,13 @@ def parse_program(source_text):
         commands.append({"A": OPCODES[name], "B": operand})
 
     return commands
+
+def encode_program(commands):
+    """Преобразует список команд в машинный код."""
+    result = b""
+
+    for command in commands:
+        value = command["A"] | (command["B"] << 8)
+        result += value.to_bytes(4, "little")
+
+    return result
