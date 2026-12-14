@@ -37,6 +37,8 @@ def execute_program(machine_code):
             accumulator = memory.get(operand, 0)
         elif opcode == OPCODES["STORE"]:
             memory[operand] = accumulator
+        elif opcode == OPCODES["LT"]:
+            memory[operand] = int(memory.get(operand, 0) < accumulator)
         else:
             raise ValueError(f"Неподдерживаемая команда: {opcode}")
 

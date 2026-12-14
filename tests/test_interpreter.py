@@ -38,3 +38,32 @@ def test_copy_array():
     code = encode_program(parse_program(source))
     accumulator, memory = execute_program(code)
     assert memory == {0: 15, 1: 25, 2: 35, 3: 15, 4: 25, 5: 35}
+
+
+def test_lt_less():
+    source = "LOAD 10\nSTORE 0\nLOAD 17\nLT 0"
+    code = encode_program(parse_program(source))
+    accumulator, memory = execute_program(code)
+    assert memory == {0: 1}
+
+
+def test_lt_equal():
+    source = "LOAD 17\nSTORE 0\nLOAD 17\nLT 0"
+    code = encode_program(parse_program(source))
+    accumulator, memory = execute_program(code)
+    assert memory == {0: 0}
+
+
+def test_lt_greater():
+    source = "LOAD 25\nSTORE 0\nLOAD 17\nLT 0"
+    code = encode_program(parse_program(source))
+    accumulator, memory = execute_program(code)
+    assert memory == {0: 0}
+
+
+def test_lt_accumulator():
+    source = "LOAD 10\nSTORE 0\nLOAD 17\nLT 0"
+    code = encode_program(parse_program(source))
+    accumulator, memory = execute_program(code)
+    expected = 17
+    assert accumulator == expected
